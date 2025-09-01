@@ -1,53 +1,34 @@
 package com.gokul.dao
 
+import com.gokul.dto.TaskResponse
 import com.gokul.model.Task
+import org.jdbi.v3.sqlobject.config.RegisterBeanMapper
 import org.jdbi.v3.sqlobject.customizer.Bind
 import org.jdbi.v3.sqlobject.customizer.BindBean
-import org.jdbi.v3.sqlobject.statement.SqlQuery
-import org.jdbi.v3.sqlobject.statement.SqlUpdate
-import java.util.UUID
+import org.jdbi.v3.sqlobject.statement.*
+import java.util.*
 
+@RegisterBeanMapper(Task::class)
 interface TaskDAO {
-    // Get all tasks of a specific user (one-to-many)
-    @SqlQuery(
-        """
-        SELECT id, emp_id, title, description, checked 
-        FROM tasks 
-        WHERE emp_id = :empId
-        """
-    )
-    fun getTasksByUser(@Bind("empId") empId: UUID): List<Task>
 
-    // Get a task by ID
-    @SqlQuery(
-        """
-        SELECT task_id, title, description, status, assigned_to
-        FROM tasks
-        WHERE task_id = :taskId
-        """
-    )
-    fun findById(@Bind("taskId") taskId: UUID): Task?
-
-    // Insert a new task
     @SqlUpdate(
-        """
-        INSERT INTO tasks (task_id, title, description, status, assigned_to) 
-        VALUES (:taskId, :title, :description, :status, :assignedTo)
-        """
+        "INSERT INTO tasks (emp_id, title, description, status) " +
+                "VALUES (:empId, :title, :description, :status)"
     )
     fun insertTask(@BindBean task: Task): Int
 
-    // Delete a task (only if it belongs to the user)
-    @SqlUpdate("DELETE FROM tasks WHERE id = :id AND emp_id = :empId")
-    fun deleteTask(@Bind("id") id: Int, @Bind("empId") empId: UUID): Int
+    @SqlQuery("SELECT * FROM tasks WHERE emp_id = :empId")
+    fun findByEmployeeId(@Bind("empId") empId: UUID): List<TaskResponse>
 
-    // Update a task (only if it belongs to the user)
+    @SqlQuery("SELECT * FROM tasks WHERE id = :id")
+    fun findById(@Bind("id") id: Int): TaskResponse?
+
     @SqlUpdate(
-        """
-        UPDATE tasks 
-        SET title = :title, description = :lastName, checked = :checked 
-        WHERE id = :id AND emp_id = :empId
-        """
+        "UPDATE tasks SET title = :title, description = :description, status = :status " +
+                "WHERE id = :id"
     )
-    fun updateTask(@BindBean task: Task, @Bind("id") id: Int): Int
+    fun updateTask(@Bind("id") id: Int,@BindBean task: TaskResponse): Int
+
+    @SqlUpdate("DELETE FROM tasks WHERE id = :id")
+    fun deleteTask(@Bind("id") id: Int): Int
 }

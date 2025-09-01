@@ -5,7 +5,7 @@ import jakarta.validation.constraints.NotBlank
 import java.util.UUID
 
 data class Task(
-    @JsonProperty("emp_id") val empId:UUID,
+    @JsonProperty("emp_id") val empId: UUID,
 
     @get:JsonProperty("title")
     @get:NotBlank(message = "Task title cannot be empty")
@@ -13,8 +13,8 @@ data class Task(
 
     @get:JsonProperty("description")
     @get:NotBlank(message = "Task description cannot be empty")
-    val lastName: String,
+    val description: String,
 
     @get:JsonProperty("status")
-    val status: Boolean =false
+    val status: Boolean = false
 )

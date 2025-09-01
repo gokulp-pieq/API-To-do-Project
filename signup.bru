@@ -6,8 +6,17 @@ meta {
 
 post {
   url: http://localhost:8085/users/signup
-  body: none
+  body: json
   auth: inherit
+}
+
+body:json {
+  {
+    "firstName":"gokul",
+    "lastName":"p",
+    "email":"gk@gmail.com",
+    "password":"123"
+  }
 }
 
 settings {

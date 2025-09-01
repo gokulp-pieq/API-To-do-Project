@@ -1,42 +1,56 @@
 package com.gokul.resource
 
+import com.gokul.dto.UpdateTaskRequest
 import com.gokul.model.Task
 import com.gokul.service.TaskService
+import jakarta.validation.Valid
 import jakarta.ws.rs.*
 import jakarta.ws.rs.core.MediaType
 import jakarta.ws.rs.core.Response
-import java.util.UUID
+import java.util.*
 
 @Path("/tasks")
 @Produces(MediaType.APPLICATION_JSON)
 @Consumes(MediaType.APPLICATION_JSON)
-class TaskResource(private val taskService: TaskService) {
-
+class TaskResource(
+    private val taskService: TaskService
+) {
+    // ✅ Create a new task
     @POST
-    fun createTask(task: Task): Response {
-        // later delegate to TaskService for validation + DB save
-        return Response.ok(task).build()
+    fun createTask(@Valid task: Task): Response {
+        val created = taskService.createTask(task)
+        return Response.status(Response.Status.CREATED).entity(created).build()
     }
 
+    // ✅ Get all tasks for an employee (Todo.tsx calls this)
     @GET
-    @Path("/{empId}")
-    fun getTasksByUser(@PathParam("empId") empId: UUID): Response {
-        // later fetch tasks for this empId
-        val tasks = listOf<Task>()
+    @Path("/employee/{empId}")
+    fun getTasksByEmployee(@PathParam("empId") empId: String): Response {
+        val tasks = taskService.getTasksByEmployee(UUID.fromString(empId))
         return Response.ok(tasks).build()
     }
 
-    @PUT
-    @Path("/{taskId}")
-    fun updateTask(@PathParam("taskId") taskId: Int, task: Task): Response {
-        // later update existing task
-        return Response.ok(mapOf("message" to "Task updated", "taskId" to taskId)).build()
+    // ✅ Get single task by id
+    @GET
+    @Path("/{id}")
+    fun getTaskById(@PathParam("id") id: Int): Response {
+        val task = taskService.getTaskById(id)
+        return Response.ok(task).build()
     }
 
+    // ✅ Update task (title, description, status)
+    @PUT
+    @Path("/{id}")
+    fun updateTask(@PathParam("id") id: Int, @Valid request: UpdateTaskRequest): Response {
+        val updated = taskService.updateTask(id, request)
+        return Response.ok(updated).build()
+    }
+
+    // ✅ Delete task
     @DELETE
-    @Path("/{taskId}")
-    fun deleteTask(@PathParam("taskId") taskId: Int): Response {
-        // later remove task
-        return Response.ok(mapOf("message" to "Task deleted", "taskId" to taskId)).build()
+    @Path("/{id}")
+    fun deleteTask(@PathParam("id") id: Int): Response {
+        taskService.deleteTask(id)
+        return Response.noContent().build()
     }
 }
