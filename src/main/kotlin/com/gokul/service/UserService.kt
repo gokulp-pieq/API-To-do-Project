@@ -5,7 +5,6 @@ import com.gokul.dto.CreateUserRequest
 import com.gokul.dto.LogInRequest
 import com.gokul.model.User
 import jakarta.ws.rs.BadRequestException
-import java.util.UUID
 
 class UserService(
     private val userDao: UserDAO
@@ -37,20 +36,5 @@ class UserService(
             throw BadRequestException("Invalid email or password")
         }
         return user
-    }
-
-    fun getAllUsers(): List<User> {
-        return userDao.getAll()
-    }
-
-    fun getUserById(empId: UUID): User {
-        return userDao.findById(empId) ?: throw BadRequestException("User with id $empId not found")
-    }
-
-    fun deleteUser(empId: UUID) {
-        val result = userDao.deleteUser(empId)
-        if (result == 0) {
-            throw BadRequestException("Failed to delete user. User id not found")
-        }
     }
 }

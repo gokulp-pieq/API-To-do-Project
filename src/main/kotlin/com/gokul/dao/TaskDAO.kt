@@ -17,10 +17,10 @@ interface TaskDAO {
     )
     fun insertTask(@BindBean task: Task): Int
 
-    @SqlQuery("SELECT * FROM tasks WHERE emp_id = :empId")
+    @SqlQuery("SELECT id,emp_id,title,description,status FROM tasks WHERE emp_id = :empId")
     fun findByEmployeeId(@Bind("empId") empId: UUID): List<TaskResponse>
 
-    @SqlQuery("SELECT * FROM tasks WHERE id = :id")
+    @SqlQuery("SELECT id,emp_id,title,description,status FROM tasks WHERE id = :id")
     fun findById(@Bind("id") id: Int): TaskResponse?
 
     @SqlUpdate(

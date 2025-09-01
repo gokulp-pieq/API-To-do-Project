@@ -8,24 +8,6 @@ import org.jdbi.v3.sqlobject.statement.SqlUpdate
 import java.util.UUID
 
 interface UserDAO {
-    // Get all users
-    @SqlQuery(
-        """
-        SELECT emp_id, first_name, last_name, email, password
-        FROM users
-        """
-    )
-    fun getAll(): List<User>
-
-    // Get a user by ID
-    @SqlQuery(
-        """
-        SELECT emp_id, first_name, last_name, email, password
-        FROM users
-        WHERE emp_id = :empId
-        """
-    )
-    fun findById(@Bind("empId") empId: UUID): User?
 
     // Get a user by EmailID
     @SqlQuery(
@@ -45,8 +27,4 @@ interface UserDAO {
         """
     )
     fun insertUser(@BindBean user: User): Int   // returns number of rows inserted
-
-    // Delete user by ID
-    @SqlUpdate("DELETE FROM users WHERE emp_id = :empId")
-    fun deleteUser(@Bind("empId") empId: UUID): Int   // returns number of rows deleted
 }

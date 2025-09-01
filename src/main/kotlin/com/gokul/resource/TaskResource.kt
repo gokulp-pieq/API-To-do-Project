@@ -15,14 +15,14 @@ import java.util.*
 class TaskResource(
     private val taskService: TaskService
 ) {
-    // ✅ Create a new task
+    //Create a new task
     @POST
     fun createTask(@Valid task: Task): Response {
         val created = taskService.createTask(task)
         return Response.status(Response.Status.CREATED).entity(created).build()
     }
 
-    // ✅ Get all tasks for an employee (Todo.tsx calls this)
+    //Get all tasks for an employee
     @GET
     @Path("/employee/{empId}")
     fun getTasksByEmployee(@PathParam("empId") empId: String): Response {
@@ -30,7 +30,7 @@ class TaskResource(
         return Response.ok(tasks).build()
     }
 
-    // ✅ Get single task by id
+    //Get single task by id
     @GET
     @Path("/{id}")
     fun getTaskById(@PathParam("id") id: Int): Response {
@@ -38,7 +38,7 @@ class TaskResource(
         return Response.ok(task).build()
     }
 
-    // ✅ Update task (title, description, status)
+    //Update task (title, description, status)
     @PUT
     @Path("/{id}")
     fun updateTask(@PathParam("id") id: Int, @Valid request: UpdateTaskRequest): Response {
@@ -46,7 +46,7 @@ class TaskResource(
         return Response.ok(updated).build()
     }
 
-    // ✅ Delete task
+    //Delete task
     @DELETE
     @Path("/{id}")
     fun deleteTask(@PathParam("id") id: Int): Response {

@@ -2,7 +2,6 @@ package com.gokul.resource
 
 import com.gokul.dto.CreateUserRequest
 import com.gokul.dto.LogInRequest
-import com.gokul.model.User
 import com.gokul.service.UserService
 import jakarta.ws.rs.Consumes
 import jakarta.ws.rs.POST
